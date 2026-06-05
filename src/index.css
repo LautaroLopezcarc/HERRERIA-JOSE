@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  
+  /* Redefine accent palette as electric blue */
+  --color-blue-50: #f0f8ff;
+  --color-blue-100: #dbeeff;
+  --color-blue-200: #bfe6ff;
+  --color-blue-300: #80d6ff;
+  --color-blue-400: #33c7ff;
+  --color-blue-500: #00a3ff; /* Azul eléctrico */
+  --color-blue-600: #0088e6;
+  --color-blue-700: #006bb3;
+  --color-blue-800: #004f80;
+  --color-blue-900: #00334d;
+  --color-blue-950: #001a26;
+
+  /* Dark zinc background colors (page background black/charcoal) */
+  --color-zinc-950: #141416; /* Charcoal gray / near-black */
+  --color-zinc-900: #1c1c1f; /* Softer dark gray */
+}
+
+/* Custom smooth scroll behaviors and scrollbars */
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #141416; /* matching new dark zinc-950 */
+}
+::-webkit-scrollbar-thumb {
+  background: #2d2d31; /* neutral thumb on dark background */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00a3ff; /* matching blue-500 accent on hover */
+}
+
+/* Custom glow animation keyframes using electric blue (0, 163, 255) */
+@keyframes forgeGlow {
+  0%, 100% {
+    text-shadow: 0 0 12px rgba(0, 163, 255, 0.4);
+  }
+  50% {
+    text-shadow: 0 0 24px rgba(0, 163, 255, 0.8), 0 0 4px rgba(0, 163, 255, 0.4);
+  }
+}
+
+.forge-glow-text {
+  animation: forgeGlow 3s infinite ease-in-out;
+}
